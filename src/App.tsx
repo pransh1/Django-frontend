@@ -1,17 +1,13 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useEffect } from 'react'
 
 function App() {
-  const [count, setCount] = useState(0)
+  useEffect(() => {
+    fetch('http://127.0.0.1:8000/admin/')
+      .then(res => console.log('Status:', res.status))
+      .catch(err => console.error('Connection Error:', err))
+  }, [])
 
-  return (
-    <>
-      <h1 className="font-black bg-amber-200">Heelo</h1>
-    </>
-  )
+  return <div>Testing Django connection...</div>
 }
 
 export default App
