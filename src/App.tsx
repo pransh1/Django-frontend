@@ -1,13 +1,13 @@
-import { useEffect } from 'react'
+import React from 'react';
+import Register from './pages/auth/Register';
 
 function App() {
-  useEffect(() => {
-    fetch('http://127.0.0.1:8000/admin/')
-      .then(res => console.log('Status:', res.status))
-      .catch(err => console.error('Connection Error:', err))
-  }, [])
-
-  return <div>Testing Django connection...</div>
+  return (
+    <>
+      <h1>Quiz App</h1>
+      <Register />
+    </>
+  );
 }
 
-export default App
+export default App;
